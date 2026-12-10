@@ -1,67 +1,77 @@
-// Menu data: every coffee item with its price and image.
-// Images are relative paths so the site works from any sub-folder.
+// Menu data for the coffee shop.
+// Each item has an image path (inline SVG data URL) used by productCard() in app.js.
+
+const coffeeSvg = (bg, fg, label) =>
+  "data:image/svg+xml;utf8," +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+      <rect width="400" height="300" fill="${bg}"/>
+      <ellipse cx="200" cy="240" rx="120" ry="18" fill="${fg}" opacity="0.25"/>
+      <path d="M130 120 h120 v90 a40 40 0 0 1 -40 40 h-40 a40 40 0 0 1 -40 -40 z" fill="${fg}"/>
+      <path d="M250 140 h18 a22 22 0 0 1 0 44 h-18" fill="none" stroke="${fg}" stroke-width="12"/>
+      <path d="M160 100 q-12 -16 0 -32 q12 -16 0 -32" fill="none" stroke="${fg}" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+      <path d="M190 100 q-12 -16 0 -32 q12 -16 0 -32" fill="none" stroke="${fg}" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+      <text x="200" y="285" font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="${fg}">${label}</text>
+    </svg>`
+  );
 
 const menu = [
-  // ---------- Hot Coffee ----------
-  { id: 1, name: "Espresso", category: "Hot Coffee", price: 150, description: "Strong, rich single shot of espresso.", image: "images/espresso.jpg" },
-  { id: 2, name: "Double Espresso", category: "Hot Coffee", price: 200, description: "Double shot for an extra kick.", image: "images/double-espresso.jpg" },
-  { id: 3, name: "Americano", category: "Hot Coffee", price: 180, description: "Espresso diluted with hot water.", image: "images/americano.jpg" },
-  { id: 4, name: "Cappuccino", category: "Hot Coffee", price: 220, description: "Espresso with steamed milk and thick foam.", image: "images/cappuccino.jpg" },
-  { id: 5, name: "Latte", category: "Hot Coffee", price: 240, description: "Smooth espresso with lots of steamed milk.", image: "images/latte.jpg" },
-  { id: 6, name: "Flat White", category: "Hot Coffee", price: 230, description: "Velvety microfoam over a double ristretto.", image: "images/flat-white.jpg" },
-  { id: 7, name: "Macchiato", category: "Hot Coffee", price: 190, description: "Espresso topped with a dash of foam.", image: "images/macchiato.jpg" },
-  { id: 8, name: "Mocha", category: "Hot Coffee", price: 260, description: "Latte with rich chocolate.", image: "images/mocha.jpg" },
-  { id: 9, name: "Hazelnut Latte", category: "Hot Coffee", price: 270, description: "Latte flavored with toasted hazelnut.", image: "images/hazelnut-latte.jpg" },
-  { id: 10, name: "Vanilla Latte", category: "Hot Coffee", price: 260, description: "Classic latte with sweet vanilla syrup.", image: "images/vanilla-latte.jpg" },
-  { id: 11, name: "Caramel Latte", category: "Hot Coffee", price: 270, description: "Latte finished with buttery caramel.", image: "images/caramel-latte.jpg" },
-  { id: 12, name: "Cortado", category: "Hot Coffee", price: 200, description: "Equal parts espresso and warm milk.", image: "images/cortado.jpg" },
-  { id: 13, name: "Irish Coffee", category: "Hot Coffee", price: 320, description: "Coffee with Irish whiskey and cream.", image: "images/irish-coffee.jpg" },
-  { id: 14, name: "Turkish Coffee", category: "Hot Coffee", price: 160, description: "Finely ground coffee brewed in a cezve.", image: "images/turkish-coffee.jpg" },
-  { id: 15, name: "Filter Coffee", category: "Hot Coffee", price: 140, description: "Classic drip-brewed black coffee.", image: "images/filter-coffee.jpg" },
-  { id: 16, name: "French Press", category: "Hot Coffee", price: 210, description: "Full-bodied coffee steeped and pressed.", image: "images/french-press.jpg" },
-  { id: 17, name: "Pour Over", category: "Hot Coffee", price: 230, description: "Hand-poured single origin brew.", image: "images/pour-over.jpg" },
-  { id: 18, name: "Masala Chai Latte", category: "Hot Coffee", price: 230, description: "Coffee blended with warm chai spices.", image: "images/masala-chai-latte.jpg" },
-  { id: 19, name: "Cinnamon Mocha", category: "Hot Coffee", price: 275, description: "Mocha dusted with cinnamon.", image: "images/cinnamon-mocha.jpg" },
-  { id: 20, name: "Honey Latte", category: "Hot Coffee", price: 255, description: "Latte sweetened naturally with honey.", image: "images/honey-latte.jpg" },
-
-  // ---------- Iced Coffee ----------
-  { id: 21, name: "Iced Americano", category: "Iced Coffee", price: 190, description: "Chilled espresso over ice and water.", image: "images/iced-americano.jpg" },
-  { id: 22, name: "Iced Latte", category: "Iced Coffee", price: 250, description: "Espresso, cold milk and plenty of ice.", image: "images/iced-latte.jpg" },
-  { id: 23, name: "Iced Mocha", category: "Iced Coffee", price: 270, description: "Iced latte with chocolate syrup.", image: "images/iced-mocha.jpg" },
-  { id: 24, name: "Iced Caramel Macchiato", category: "Iced Coffee", price: 285, description: "Vanilla, milk, espresso and caramel drizzle.", image: "images/iced-caramel-macchiato.jpg" },
-  { id: 25, name: "Iced Vanilla Latte", category: "Iced Coffee", price: 265, description: "Cold latte with sweet vanilla.", image: "images/iced-vanilla-latte.jpg" },
-  { id: 26, name: "Iced Hazelnut Latte", category: "Iced Coffee", price: 275, description: "Cold latte with hazelnut flavor.", image: "images/iced-hazelnut-latte.jpg" },
-  { id: 27, name: "Iced Caramel Latte", category: "Iced Coffee", price: 275, description: "Chilled latte with caramel sauce.", image: "images/iced-caramel-latte.jpg" },
-  { id: 28, name: "Iced White Mocha", category: "Iced Coffee", price: 285, description: "Sweet white chocolate over ice.", image: "images/iced-white-mocha.jpg" },
-  { id: 29, name: "Iced Coconut Latte", category: "Iced Coffee", price: 280, description: "Latte with creamy coconut milk.", image: "images/iced-coconut-latte.jpg" },
-  { id: 30, name: "Iced Matcha Latte", category: "Iced Coffee", price: 290, description: "Matcha green tea blended with cold milk.", image: "images/iced-matcha-latte.jpg" },
-  { id: 31, name: "Frappe", category: "Iced Coffee", price: 260, description: "Blended iced coffee with a frothy top.", image: "images/frappe.jpg" },
-  { id: 32, name: "Affogato", category: "Iced Coffee", price: 250, description: "Vanilla ice cream drowned in espresso.", image: "images/affogato.jpg" },
-  { id: 33, name: "Iced Chai Latte", category: "Iced Coffee", price: 255, description: "Spiced chai over ice with milk.", image: "images/iced-chai-latte.jpg" },
-  { id: 34, name: "Iced Cappuccino", category: "Iced Coffee", price: 235, description: "Chilled cappuccino with cold foam.", image: "images/iced-cappuccino.jpg" },
-  { id: 35, name: "Iced Espresso Tonic", category: "Iced Coffee", price: 230, description: "Espresso poured over tonic water and ice.", image: "images/iced-espresso-tonic.jpg" },
-
-  // ---------- Cold Brew ----------
-  { id: 36, name: "Classic Cold Brew", category: "Cold Brew", price: 220, description: "Slow-steeped cold brew, smooth and bold.", image: "images/classic-cold-brew.jpg" },
-  { id: 37, name: "Vanilla Cold Brew", category: "Cold Brew", price: 240, description: "Cold brew with vanilla syrup.", image: "images/vanilla-cold-brew.jpg" },
-  { id: 38, name: "Caramel Cold Brew", category: "Cold Brew", price: 250, description: "Cold brew sweetened with caramel.", image: "images/caramel-cold-brew.jpg" },
-  { id: 39, name: "Hazelnut Cold Brew", category: "Cold Brew", price: 250, description: "Cold brew with roasted hazelnut.", image: "images/hazelnut-cold-brew.jpg" },
-  { id: 40, name: "Coconut Cold Brew", category: "Cold Brew", price: 260, description: "Cold brew with coconut cream.", image: "images/coconut-cold-brew.jpg" },
-  { id: 41, name: "Nitro Cold Brew", category: "Cold Brew", price: 280, description: "Nitrogen-infused, creamy and foamy.", image: "images/nitro-cold-brew.jpg" },
-  { id: 42, name: "Cold Brew Tonic", category: "Cold Brew", price: 270, description: "Cold brew mixed with sparkling tonic.", image: "images/cold-brew-tonic.jpg" },
-  { id: 43, name: "Cold Brew with Cream", category: "Cold Brew", price: 230, description: "Cold brew topped with sweet cream.", image: "images/cold-brew-cream.jpg" },
-  { id: 44, name: "Mocha Cold Brew", category: "Cold Brew", price: 265, description: "Cold brew with chocolate and milk.", image: "images/mocha-cold-brew.jpg" },
-  { id: 45, name: "Cold Brew Float", category: "Cold Brew", price: 290, description: "Cold brew with a scoop of vanilla ice cream.", image: "images/cold-brew-float.jpg" },
-
-  // ---------- Specialty ----------
-  { id: 46, name: "Dalgona Coffee", category: "Specialty", price: 260, description: "Whipped coffee cream over cold milk.", image: "images/dalgona-coffee.jpg" },
-  { id: 47, name: "Bulletproof Coffee", category: "Specialty", price: 300, description: "Coffee blended with butter and MCT oil.", image: "images/bulletproof-coffee.jpg" },
-  { id: 48, name: "Espresso Martini", category: "Specialty", price: 420, description: "Espresso, vodka and coffee liqueur.", image: "images/espresso-martini.jpg" },
-  { id: 49, name: "Coffee Smoothie", category: "Specialty", price: 280, description: "Blended coffee with banana and milk.", image: "images/coffee-smoothie.jpg" },
-  { id: 50, name: "Salted Caramel Coffee", category: "Specialty", price: 290, description: "Coffee with salted caramel and cream.", image: "images/salted-caramel-coffee.jpg" }
+  {
+    id: 1,
+    name: "Espresso",
+    category: "Hot Coffee",
+    price: 2.5,
+    description: "A bold, concentrated shot of freshly ground espresso.",
+    image: coffeeSvg("#f5e6d3", "#6b3e26", "Espresso"),
+    imageAlt: "Espresso shot in a small white cup"
+  },
+  {
+    id: 2,
+    name: "Cappuccino",
+    category: "Hot Coffee",
+    price: 3.75,
+    description: "Equal parts espresso, steamed milk and velvety foam.",
+    image: coffeeSvg("#fbf1e4", "#8a5a3c", "Cappuccino"),
+    imageAlt: "Cappuccino with foamy milk top"
+  },
+  {
+    id: 3,
+    name: "Caffe Latte",
+    category: "Hot Coffee",
+    price: 4.0,
+    description: "Smooth espresso blended with plenty of steamed milk.",
+    image: coffeeSvg("#f3e9dc", "#a06f4c", "Latte"),
+    imageAlt: "Caffe latte in a tall glass"
+  },
+  {
+    id: 4,
+    name: "Iced Americano",
+    category: "Iced Coffee",
+    price: 3.25,
+    description: "Espresso poured over ice and cool water, crisp and refreshing.",
+    image: coffeeSvg("#dfeef2", "#3f6b78", "Iced Americano"),
+    imageAlt: "Iced americano in a clear glass"
+  },
+  {
+    id: 5,
+    name: "Caramel Macchiato",
+    category: "Specialty",
+    price: 4.5,
+    description: "Vanilla syrup, milk, espresso and a caramel drizzle on top.",
+    image: coffeeSvg("#f7e7cf", "#b8762f", "Macchiato"),
+    imageAlt: "Caramel macchiato with caramel drizzle"
+  },
+  {
+    id: 6,
+    name: "Mocha",
+    category: "Specialty",
+    price: 4.25,
+    description: "Rich chocolate, espresso and steamed milk finished with cream.",
+    image: coffeeSvg("#ecdcd0", "#4a2c1d", "Mocha"),
+    imageAlt: "Mocha topped with whipped cream"
+  }
 ];
 
-// Find one menu item by its id. Used by the cart and checkout.
 function getMenuItem(id) {
-  return menu.find(item => item.id === Number(id)) || null;
+  return menu.find((item) => item.id === Number(id)) || null;
 }
