@@ -1,79 +1,58 @@
-// Menu data and coffee illustrations for CodeAIBC Coffee Shop.
-// Prices are in Indian Rupees (Rs).
+// Menu data for the coffee shop.
+// Prices are stored in dollars and formatted by money() in app.js.
 
-// Builds a coffee cup SVG picture as a data URL.
-// Each drink gets its own colour so the menu looks varied.
-function coffeeSvg(name, color) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
-    <rect width="400" height="300" fill="#f7efe6"/>
-    <ellipse cx="200" cy="250" rx="130" ry="18" fill="#e6d5c3"/>
-    <path d="M120 120 L280 120 L262 240 Q200 262 138 240 Z" fill="#ffffff" stroke="#3b2a20" stroke-width="4"/>
-    <path d="M280 145 Q330 145 326 185 Q322 220 272 218" fill="none" stroke="#3b2a20" stroke-width="10"/>
-    <ellipse cx="200" cy="120" rx="80" ry="14" fill="${color}"/>
-    <ellipse cx="200" cy="120" rx="66" ry="9" fill="#5a3825"/>
-    <text x="200" y="285" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" fill="#3b2a20">${name}</text>
-  </svg>`;
-  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-}
-
-const menu = [
+const MENU_ITEMS = [
   {
     id: 1,
     name: "Espresso",
     category: "Hot Coffee",
-    price: 120,
-    description: "Strong and rich single shot of pure coffee.",
-    image: coffeeSvg("Espresso", "#8b5a2b"),
-    rating: 4.6
+    price: 3.5,
+    rating: 4.8,
+    description: "A rich, bold shot of espresso with a crema finish."
   },
   {
     id: 2,
     name: "Cappuccino",
     category: "Hot Coffee",
-    price: 180,
-    description: "Equal parts espresso, steamed milk and milk foam.",
-    image: coffeeSvg("Cappuccino", "#c08a52"),
-    rating: 4.8
+    price: 4.5,
+    rating: 4.7,
+    description: "Equal parts espresso, steamed milk and milk foam."
   },
   {
     id: 3,
-    name: "Cold Coffee",
-    category: "Cold Coffee",
-    price: 210,
-    description: "Chilled coffee blended with milk and ice.",
-    image: coffeeSvg("Cold Coffee", "#6b4226"),
-    rating: 4.7
+    name: "Caffe Latte",
+    category: "Hot Coffee",
+    price: 4.75,
+    rating: 4.6,
+    description: "Smooth espresso with plenty of steamed milk."
   },
   {
     id: 4,
-    name: "Caramel Latte",
-    category: "Hot Coffee",
-    price: 220,
-    description: "Smooth latte with a golden caramel drizzle.",
-    image: coffeeSvg("Caramel Latte", "#d49a4a"),
-    rating: 4.9
+    name: "Iced Americano",
+    category: "Iced Coffee",
+    price: 3.9,
+    rating: 4.4,
+    description: "Espresso poured over cold water and ice."
   },
   {
     id: 5,
-    name: "Mocha",
-    category: "Hot Coffee",
-    price: 200,
-    description: "Espresso blended with dark chocolate and milk.",
-    image: coffeeSvg("Mocha", "#5b3324"),
-    rating: 4.5
+    name: "Cold Brew",
+    category: "Iced Coffee",
+    price: 4.25,
+    rating: 4.7,
+    description: "Slow-steeped coffee served chilled and smooth."
   },
   {
     id: 6,
-    name: "Iced Americano",
-    category: "Cold Coffee",
-    price: 150,
-    description: "Espresso poured over cold water and ice.",
-    image: coffeeSvg("Iced Americano", "#4a2e1e"),
-    rating: 4.4
+    name: "Caramel Macchiato",
+    category: "Specialty",
+    price: 5.25,
+    rating: 4.9,
+    description: "Vanilla, steamed milk, espresso and caramel drizzle."
   }
 ];
 
-// Returns one menu item by its id, or undefined if not found.
+// Returns one menu item by id, or undefined if it does not exist.
 function getMenuItem(id) {
-  return menu.find(item => item.id === Number(id));
+  return MENU_ITEMS.find((item) => item.id === Number(id));
 }
