@@ -1,31 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CodeAIBC Coffee Shop</title>
-  <link rel="stylesheet" href="css/style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coffee Shop</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header class="site-header">
-    <nav class="nav">
-      <a href="index.html" class="brand">☕ Coffee Shop</a>
-      <div class="nav-links">
-        <a href="index.html#/">Home</a>
-        <a href="index.html#/menu">Menu</a>
-        <a href="index.html#/favorites">Favorites</a>
-        <a href="index.html#/orders">Orders</a>
-        <a href="index.html#/reviews">Reviews</a>
-        <a href="index.html#/admin">Admin</a>
-        <a href="index.html#/cart" class="cart-link">Cart <span id="cart-count" class="badge">0</span></a>
-      </div>
+  <header>
+    <div class="logo">Brew & Bean</div>
+    <nav>
+      <a href="#/">Home</a>
+      <a href="#/menu">Menu</a>
+      <a href="#/cart" id="cart-link">Cart <span id="cart-count">0</span></a>
       <div id="auth-area"></div>
     </nav>
   </header>
 
-  <main id="app" class="container"></main>
+  <main id="app"></main>
 
-  <div id="toast" class="toast"></div>
+  <div id="toast"></div>
+
+  <footer>
+    <p>&copy; 2024 Brew & Bean. Fresh coffee, every morning.</p>
+  </footer>
 
   <script src="js/data.js"></script>
   <script src="js/store.js"></script>
